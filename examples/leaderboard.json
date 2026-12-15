@@ -1,5 +1,5 @@
 [
-  {"player":"孤影丶Aleph","title":"宗师 · 全场焦点","avatar":"孤","total_games":248,"wins":186,"championships":42,"points":12860,"rank_change":2,"color_index":0},
+  {"player":"孤影丶Aleph","title":"宗师 · 全场焦点","personal_title":"空屋策略研究员","avatar":"孤","total_games":248,"wins":186,"championships":42,"points":12860,"rank_change":2,"color_index":0,"games":[{"id":"demo-game-001","played_at":"2026-12-14T12:00:00Z","won":true,"rank":1,"participants":8,"coins":25,"points":100,"note":"决赛：稳健控场后逆转"},{"id":"demo-game-002","played_at":"2026-11-20T12:00:00Z","won":false,"rank":3,"participants":8,"coins":10,"points":30,"note":"小组赛"}]},
   {"player":"雾隐霜藏","title":"宗师","avatar":"雾","total_games":232,"wins":168,"championships":35,"points":12140,"rank_change":0,"color_index":1},
   {"player":"Quantum丶七","title":"宗师","avatar":"Q","total_games":265,"wins":181,"championships":33,"points":11980,"rank_change":-1,"color_index":2},
   {"player":"夜航星","title":"钻石 I","avatar":"夜","total_games":210,"wins":138,"championships":27,"points":11020,"rank_change":3,"color_index":3},

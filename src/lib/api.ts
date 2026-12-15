@@ -1,4 +1,4 @@
-import type { ListResponse, ManageRequest } from './types'
+import type { ListResponse, ManageRequest, MutationResponse, ProfileResponse } from './types'
 
 export class ApiError extends Error {
   readonly status: number
@@ -27,7 +27,13 @@ export async function listEntries(signal?: AbortSignal): Promise<ListResponse> {
   return response.json() as Promise<ListResponse>
 }
 
-export async function manageEntries(request: ManageRequest, token: string): Promise<{ ok: boolean; count: number }> {
+export async function getPublicProfile(id: string): Promise<ProfileResponse> {
+  const response = await fetch(`/api/leaderboard/player/${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } })
+  if (!response.ok) return decodeError(response)
+  return response.json() as Promise<ProfileResponse>
+}
+
+export async function manageEntries<T = MutationResponse>(request: ManageRequest, token: string): Promise<T> {
   const response = await fetch('/api/leaderboard/manage', {
     method: 'POST',
     headers: {
@@ -38,5 +44,5 @@ export async function manageEntries(request: ManageRequest, token: string): Prom
     body: JSON.stringify(request),
   })
   if (!response.ok) return decodeError(response)
-  return response.json() as Promise<{ ok: boolean; count: number }>
+  return response.json() as Promise<T>
 }

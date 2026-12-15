@@ -109,6 +109,48 @@ def main():
             status, payload, _ = json_request("/api/leaderboard")
             assert status == 200 and [row["player"] for row in payload["entries"]] == ["孤影丶Aleph", "001"]
 
+            _, admin, _ = json_request("/api/leaderboard/manage", "POST", {"action": "list"}, TOKEN)
+            aleph = next(row for row in admin["entries"] if row["player"] == "孤影丶Aleph")
+            public_id = aleph["id"]
+            assert len(public_id) == 32 and aleph["points"] == 1000
+            status, _, _ = json_request("/api/leaderboard/manage", "POST", {"action": "set_anonymous", "player": "孤影丶Aleph", "anonymous": True}, TOKEN)
+            assert status == 200
+            _, public, _ = json_request("/api/leaderboard")
+            anonymous = next(row for row in public["entries"] if row["id"] == public_id)
+            assert anonymous["player"] == "匿名" and anonymous["title"] == "" and anonymous["personal_title"] == ""
+            assert anonymous["avatar"] == "匿" and anonymous["points"] == 1000
+            assert "孤影丶Aleph" not in json.dumps(public, ensure_ascii=False), "Public list leaked anonymous identity"
+            _, profile, _ = json_request(f"/api/leaderboard/player/{public_id}")
+            assert profile["entry"]["player"] == "匿名" and profile["entry"]["title"] == ""
+            _, admin, _ = json_request("/api/leaderboard/manage", "POST", {"action": "list"}, TOKEN)
+            assert any(row["player"] == "孤影丶Aleph" and row["anonymous"] for row in admin["entries"])
+
+            from datetime import datetime, timedelta, timezone
+            game = {
+                "id": "smoke-game-1", "played_at": datetime.now(timezone(timedelta(hours=8))).isoformat(),
+                "won": True, "rank": 1, "participants": 8, "coins": 25, "points": 100, "note": "冒烟测试对局",
+            }
+            status, _, _ = json_request("/api/leaderboard/manage", "POST", {"action": "record_game", "player": "孤影丶Aleph", "game": game}, TOKEN)
+            assert status == 200
+            _, profile, _ = json_request("/api/leaderboard/manage", "POST", {"action": "profile", "player": "孤影丶Aleph"}, TOKEN)
+            entry = profile["entry"]
+            assert (entry["month_games"], entry["month_wins"], entry["month_coins"]) == (1, 1, 25)
+            assert (entry["total_games"], entry["wins"], entry["total_coins"]) == (21, 16, 25)
+            assert len(entry["games"]) == 1 and entry["games"][0]["note"] == "冒烟测试对局"
+            _, public_profile, _ = json_request(f"/api/leaderboard/player/{public_id}")
+            assert public_profile["entry"]["player"] == "匿名" and len(public_profile["entry"]["games"]) == 1
+
+            status, _, _ = json_request("/api/leaderboard/manage", "POST", {"action": "reset_season", "season": "S13"}, TOKEN)
+            assert status == 200
+            _, profile, _ = json_request("/api/leaderboard/manage", "POST", {"action": "profile", "player": "孤影丶Aleph"}, TOKEN)
+            entry = profile["entry"]
+            assert (entry["total_games"], entry["wins"], entry["points"], entry["total_coins"]) == (0, 0, 0, 0)
+            assert entry["month_games"] == 1 and entry["season_key"] == "S13" and len(entry["games"]) == 1
+            _, public, _ = json_request("/api/leaderboard")
+            assert public["season"] == "S13"
+            status, _, _ = json_request("/api/leaderboard/manage", "POST", {"action": "set_anonymous", "player": "孤影丶Aleph", "anonymous": False}, TOKEN)
+            assert status == 200
+
             invalid = [{"player": "非法记录", "title": "", "avatar": "", "total_games": 1, "wins": 2, "championships": 0, "points": 1, "rank_change": 0, "color_index": 0}]
             status, _, _ = json_request("/api/leaderboard/manage", "POST", {"action": "replace", "entries": invalid}, TOKEN)
             assert status == 400
@@ -131,7 +173,7 @@ def main():
 
             status, body, _ = request("/")
             assert status == 200 and b'<div id="root"></div>' in body
-            print("Smoke test passed: public read, protected writes, atomic import, string keys, one SQLite table.")
+            print("Smoke test passed: anonymity, profiles, game recording, season reset, protected writes, atomic import and one SQLite table.")
         finally:
             stop_process(process)
 

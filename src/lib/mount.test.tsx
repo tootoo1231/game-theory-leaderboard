@@ -2,7 +2,12 @@ import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mountLeaderboard } from './mount'
 
-const player = { player: '只读玩家', title: '宗师', avatar: '只', total_games: 10, wins: 7, championships: 1, points: 100, rank_change: 0, color_index: 0, updated_at: '2026-12-15T02:00:00Z' }
+const player = {
+  id: '0123456789abcdef0123456789abcdef', player: '只读玩家', title: '宗师', personal_title: '个人 Title', avatar: '只', anonymous: false,
+  month_games: 4, month_wins: 3, month_championships: 1, month_points: 50, month_rank_change: 0, month_coins: 30,
+  total_games: 10, wins: 7, championships: 1, points: 100, rank_change: 0, total_coins: 70, color_index: 0,
+  month_key: '2026-12', season_key: 'S12', games: [], updated_at: '2026-12-15T02:00:00Z',
+}
 const cleanups: Array<() => void> = []
 
 afterEach(() => {
