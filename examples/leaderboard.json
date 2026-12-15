@@ -1,0 +1,17 @@
+[
+  {"player":"孤影丶Aleph","title":"宗师 · 全场焦点","avatar":"孤","total_games":248,"wins":186,"championships":42,"points":12860,"rank_change":2,"color_index":0},
+  {"player":"雾隐霜藏","title":"宗师","avatar":"雾","total_games":232,"wins":168,"championships":35,"points":12140,"rank_change":0,"color_index":1},
+  {"player":"Quantum丶七","title":"宗师","avatar":"Q","total_games":265,"wins":181,"championships":33,"points":11980,"rank_change":-1,"color_index":2},
+  {"player":"夜航星","title":"钻石 I","avatar":"夜","total_games":210,"wins":138,"championships":27,"points":11020,"rank_change":3,"color_index":3},
+  {"player":"墨白","title":"钻石 II","avatar":"墨","total_games":196,"wins":126,"championships":24,"points":10750,"rank_change":-2,"color_index":4},
+  {"player":"ZeroCool","title":"钻石 II","avatar":"Z","total_games":224,"wins":140,"championships":22,"points":10490,"rank_change":1,"color_index":5},
+  {"player":"折戟沉沙","title":"钻石 III","avatar":"折","total_games":188,"wins":116,"championships":19,"points":10120,"rank_change":-1,"color_index":6},
+  {"player":"惊鸿一瞥","title":"钻石 III","avatar":"惊","total_games":175,"wins":106,"championships":18,"points":9880,"rank_change":4,"color_index":0},
+  {"player":"长夜将明","title":"铂金 I","avatar":"长","total_games":203,"wins":121,"championships":16,"points":9640,"rank_change":-3,"color_index":8},
+  {"player":"星轨丶K","title":"铂金 I","avatar":"星","total_games":168,"wins":98,"championships":15,"points":9310,"rank_change":2,"color_index":9},
+  {"player":"落子无悔","title":"铂金 II","avatar":"落","total_games":182,"wins":104,"championships":13,"points":9050,"rank_change":-1,"color_index":3},
+  {"player":"白夜行","title":"铂金 II","avatar":"白","total_games":159,"wins":89,"championships":12,"points":8720,"rank_change":1,"color_index":8},
+  {"player":"风起青萍","title":"铂金 III","avatar":"风","total_games":174,"wins":95,"championships":10,"points":8430,"rank_change":-2,"color_index":5},
+  {"player":"沧海一粟","title":"铂金 III","avatar":"沧","total_games":150,"wins":79,"championships":9,"points":8100,"rank_change":0,"color_index":2},
+  {"player":"无名之辈","title":"黄金 I","avatar":"无","total_games":142,"wins":72,"championships":7,"points":7760,"rank_change":1,"color_index":10}
+]
