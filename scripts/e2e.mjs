@@ -53,6 +53,11 @@ try {
   await desktop.getByRole('button', { name: '验证并解锁' }).click()
   await expect(desktop.getByText('管理模式', { exact: true })).toBeVisible()
   await expect(desktop.getByRole('button', { name: '批量导入' })).toBeVisible()
+  await expect(desktop.getByRole('columnheader', { name: '个人 Title', exact: true })).toBeVisible()
+  await expect(desktop.getByRole('columnheader', { name: '累计获取空屋币', exact: true })).toBeVisible()
+  await expect(desktop.locator('.pod.p2 canvas.fx.silver')).toBeVisible()
+  await expect(desktop.locator('.pod.p3 canvas.fx.bronze')).toBeVisible()
+  await expect(desktop.locator('.personal-title-cell').first()).toHaveText('空屋策略研究员')
   await desktop.screenshot({ path: path.join(output, 'leaderboard-desktop.png'), fullPage: true })
 
   const entries = [
@@ -96,7 +101,7 @@ try {
   await desktop.getByLabel('参赛人数 *').fill('8')
   await desktop.getByLabel('获得空屋币', { exact: true }).fill('25')
   await desktop.getByLabel('本场积分', { exact: true }).fill('100')
-  await desktop.getByLabel('对局备注', { exact: true }).fill('关键决策测试')
+  await desktop.getByLabel('游戏名称', { exact: true }).fill('关键决策测试')
   await desktop.getByRole('button', { name: '保存对局' }).click()
   await expect(desktop.getByText('对局已保存，月度与赛季数据已同步更新')).toBeVisible()
   await expect(desktop.getByText('关键决策测试')).toBeVisible()

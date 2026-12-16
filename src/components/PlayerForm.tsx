@@ -44,11 +44,11 @@ export default function PlayerForm({ player, onClose, onSave }: { player: Player
       </div></fieldset>
       <fieldset><legend>月度战绩</legend><div className="frow three">
         {numberField('month_games', '月度场次')}{numberField('month_wins', '月度胜场')}{numberField('month_championships', '月度冠军')}
-        {numberField('month_points', '月度积分')}{numberField('month_rank_change', '月度排名变动')}{numberField('month_coins', '月度空屋币')}
+        {numberField('month_points', '月度积分')}{numberField('month_rank_change', '月度排名变动')}{numberField('month_coins', '月度累计获取空屋币')}
       </div></fieldset>
       <fieldset><legend>赛季历史总榜战绩</legend><div className="frow three">
         {numberField('total_games', '赛季累计场次')}{numberField('wins', '赛季累计胜场')}{numberField('championships', '赛季冠军次数')}
-        {numberField('points', '赛季综合积分')}{numberField('rank_change', '赛季排名变动')}{numberField('total_coins', '赛季空屋币')}
+        {numberField('points', '赛季综合积分')}{numberField('rank_change', '赛季排名变动')}{numberField('total_coins', '赛季累计获取空屋币')}
       </div></fieldset>
       {error && <div className="form-error" role="alert">{error}</div>}<div className="mfoot"><button type="button" className="btn" onClick={onClose}>取消</button><button className="btn primary" disabled={busy}>{busy ? '保存中…' : '保存'}</button></div>
     </form>

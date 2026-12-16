@@ -1,8 +1,15 @@
 import { useEffect, useRef } from 'react'
 
 type Particle = { x: number; y: number; radius: number; vx: number; vy: number; phase: number; color: string }
+type MedalVariant = 'gold' | 'silver' | 'bronze'
 
-export default function ChampionEffects() {
+const COLOR_SETS: Record<MedalVariant, string[]> = {
+  gold: ['#ffe9a8', '#f5c451', '#ffb347', '#fff8e0', '#e9c26a'],
+  silver: ['#f0f7ff', '#bac8d8', '#7dd3fc', '#d7e5f2', '#8fa9c2'],
+  bronze: ['#ffd1a6', '#cd8f5a', '#fb923c', '#ffe0bd', '#b97b50'],
+}
+
+export default function ChampionEffects({ variant = 'gold' }: { variant?: MedalVariant }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -15,7 +22,7 @@ export default function ChampionEffects() {
     let width = 0
     let height = 0
     let frame = 0
-    const colors = ['#ffe9a8', '#f5c451', '#ffb347', '#fff8e0', '#e9c26a']
+    const colors = COLOR_SETS[variant]
     const particles: Particle[] = []
     const reset = (particle: Particle, initial = false) => {
       particle.x = Math.random() * width
@@ -36,7 +43,8 @@ export default function ChampionEffects() {
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
     }
     resize()
-    for (let index = 0; index < 56; index += 1) {
+    const particleCount = variant === 'gold' ? 56 : 34
+    for (let index = 0; index < particleCount; index += 1) {
       const particle: Particle = { x: 0, y: 0, radius: 1, vx: 0, vy: 0, phase: 0, color: colors[0] }
       reset(particle, true)
       particles.push(particle)
@@ -69,7 +77,7 @@ export default function ChampionEffects() {
       cancelAnimationFrame(frame)
       observer?.disconnect()
     }
-  }, [])
+  }, [variant])
 
-  return <canvas ref={canvasRef} className="fx" aria-hidden="true" />
+  return <canvas ref={canvasRef} className={`fx ${variant}`} aria-hidden="true" />
 }

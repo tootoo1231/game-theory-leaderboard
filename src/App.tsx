@@ -212,7 +212,7 @@ export default function App({ canManage }: { canManage: boolean }) {
         <div className="stat c1"><div className="lb">上榜玩家</div><div className="vl">{formatNumber(players.length)}<small>人</small></div><div className="nt">匿名玩家保留原排名</div></div>
         <div className="stat c2"><div className="lb">{mode === 'monthly' ? '本月累计对局' : '赛季累计对局'}</div><div className="vl">{formatNumber(totals.games)}<small>场</small></div><div className="nt">全服累计对局场次</div></div>
         <div className="stat c3"><div className="lb">平均胜率</div><div className="vl">{averageRate}<small>%</small></div><div className="nt">全服对局加权均值</div></div>
-        <div className="stat c4"><div className="lb">空屋币</div><div className="vl">{formatNumber(totals.coins)}<small>枚</small></div><div className="nt">同期冠军共 {formatNumber(totals.championships)} 次</div></div>
+        <div className="stat c4"><div className="lb">累计获取空屋币</div><div className="vl">{formatNumber(totals.coins)}<small>枚</small></div><div className="nt">同期冠军共 {formatNumber(totals.championships)} 次</div></div>
       </div>
 
       <div className="sec"><h2>{mode === 'monthly' ? '月度三甲' : '赛季三甲'}</h2><span>TOP 3 · 根据综合积分</span><span className="right">{updatedAt ? `数据更新于 ${new Date(updatedAt).toLocaleString('zh-CN', { hour12: false })}` : '暂无更新记录'}</span></div>

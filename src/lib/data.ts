@@ -162,13 +162,13 @@ const HEADER_ALIASES: Record<string, string> = {
   avatar: 'avatar', av: 'avatar', 头像字: 'avatar', anonymous: 'anonymous', 匿名: 'anonymous',
   monthgames: 'month_games', 月度场次: 'month_games', monthwins: 'month_wins', 月度胜场: 'month_wins',
   monthchampionships: 'month_championships', 月度冠军: 'month_championships', monthpoints: 'month_points', 月度积分: 'month_points',
-  monthrankchange: 'month_rank_change', 月度排名变动: 'month_rank_change', monthcoins: 'month_coins', 月度空屋币: 'month_coins',
+  monthrankchange: 'month_rank_change', 月度排名变动: 'month_rank_change', monthcoins: 'month_coins', 月度空屋币: 'month_coins', 月度累计获取空屋币: 'month_coins',
   totalgames: 'total_games', total: 'total_games', 总场次: 'total_games', 赛季场次: 'total_games',
   wins: 'wins', win: 'wins', 胜场: 'wins', 赛季胜场: 'wins',
   championships: 'championships', champ: 'championships', 冠军: 'championships', 冠军次数: 'championships', 赛季冠军: 'championships',
   points: 'points', pts: 'points', 综合积分: 'points', 积分: 'points', 赛季积分: 'points',
   rankchange: 'rank_change', chg: 'rank_change', 排名变动: 'rank_change', 赛季排名变动: 'rank_change',
-  totalcoins: 'total_coins', coins: 'total_coins', 空屋币: 'total_coins', 赛季空屋币: 'total_coins',
+  totalcoins: 'total_coins', coins: 'total_coins', 空屋币: 'total_coins', 累计获取空屋币: 'total_coins', 赛季空屋币: 'total_coins', 赛季累计获取空屋币: 'total_coins',
   colorindex: 'color_index', ci: 'color_index', 头像配色: 'color_index',
 }
 
@@ -205,7 +205,7 @@ function csvCell(value: string | number): string {
 }
 
 export function toCsv(entries: PlayerInput[]): string {
-  const header = ['玩家', '个人称号', '个人Title', '头像字', '匿名', '月度场次', '月度胜场', '月度冠军', '月度积分', '月度排名变动', '月度空屋币', '赛季场次', '赛季胜场', '赛季冠军', '赛季积分', '赛季排名变动', '赛季空屋币', '头像配色']
+  const header = ['玩家', '个人称号', '个人Title', '头像字', '匿名', '月度场次', '月度胜场', '月度冠军', '月度积分', '月度排名变动', '月度累计获取空屋币', '赛季场次', '赛季胜场', '赛季冠军', '赛季积分', '赛季排名变动', '赛季累计获取空屋币', '头像配色']
   const rows = entries.map(entry => [entry.player, entry.title, entry.personal_title, entry.avatar, entry.anonymous ? '是' : '否', entry.month_games, entry.month_wins, entry.month_championships, entry.month_points, entry.month_rank_change, entry.month_coins, entry.total_games, entry.wins, entry.championships, entry.points, entry.rank_change, entry.total_coins, entry.color_index])
   return `\uFEFF${[header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n')}`
 }

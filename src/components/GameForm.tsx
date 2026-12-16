@@ -36,7 +36,7 @@ export default function GameForm({ player, onClose, onSave }: { player: Player; 
       <div className="fld"><label htmlFor="game-participants">参赛人数 *</label><input id="game-participants" type="number" min="1" required value={participants} onChange={event => setParticipants(Number(event.target.value))} /></div>
       <div className="fld"><label htmlFor="game-coins">获得空屋币</label><input id="game-coins" type="number" min="0" value={coins} onChange={event => setCoins(Number(event.target.value))} /></div>
       <div className="fld full"><label htmlFor="game-points">本场积分</label><input id="game-points" type="number" value={points} onChange={event => setPoints(Number(event.target.value))} /></div>
-      <div className="fld full"><label htmlFor="game-note">对局备注</label><input id="game-note" maxLength={200} value={note} onChange={event => setNote(event.target.value)} placeholder="对局情况、关键决策等" /></div>
+      <div className="fld full"><label htmlFor="game-note">游戏名称</label><input id="game-note" maxLength={200} value={note} onChange={event => setNote(event.target.value)} placeholder="例如：空屋争霸、周末决赛" /></div>
     </div>{error && <div className="form-error" role="alert">{error}</div>}<div className="mfoot"><button type="button" className="btn" onClick={onClose}>取消</button><button className="btn primary" disabled={busy}>{busy ? '保存中…' : '保存对局'}</button></div></form>
   </div></div>
 }
